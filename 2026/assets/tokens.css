@@ -1,0 +1,9 @@
+/* Svensk Fastighetsförmedling: the story pages' colours and type, from SFast's
+   design system (Branding/tokens/colors.css, the official SFF palette of Dec 2021).
+   SF Svart #202020 is the page, SF Gul #FFCC00 the highlight (never a background),
+   grey 40 for the quiet text. Type is Gilroy, SFast's brand face, in three weights. */
+@font-face{font-family:'Gilroy';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/Gilroy-Regular.otf') format('opentype')}
+@font-face{font-family:'Gilroy';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/Gilroy-Medium.otf') format('opentype')}
+@font-face{font-family:'Gilroy';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/Gilroy-Bold.otf') format('opentype')}
+:root{--ink:#202020;--ink2:#171717;--accent:#FFCC00;--mid:#C8C8C8;--light:#F1F1F1;--white:#FFFFFF;
+  --font-display:'Gilroy',Helvetica,Arial,sans-serif;--font-label:'Gilroy',Helvetica,Arial,sans-serif}

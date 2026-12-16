@@ -1,0 +1,126 @@
+/* Brand Wrapped page styles. Colours and fonts come from design/tokens.css:
+   --ink --ink2 --accent --mid --light --white --font-display --font-label. */
+
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink2);color:var(--white);font-family:var(--font-display);font-weight:200}
+body{-webkit-font-smoothing:antialiased}
+
+/* The stage: one 9:16 card at a time, snapping vertically. Sized by the viewport but never
+   wider than the viewport's height allows, so a desktop shows a phone-sized story. */
+.stage{width:min(100vw, calc(100svh * 9 / 16));margin:0 auto;height:100svh;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none}
+body:not(.capture){overflow:hidden;overscroll-behavior:none}
+.stage::-webkit-scrollbar{display:none}
+.card{position:relative;flex:0 0 100%;width:100%;height:100vh;height:100svh;scroll-snap-align:start;scroll-snap-stop:always;container-type:inline-size;background:var(--ink);overflow:hidden;display:flex;flex-direction:column;padding:6.5cqw 7cqw 5.5cqw}
+.card.photo{background:var(--ink2)}
+.card .pic{position:absolute;inset:0;background-size:cover;background-position:center}
+.card .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(23,23,23,.5) 0%,rgba(23,23,23,.22) 20%,rgba(23,23,23,.22) 68%,rgba(23,23,23,.78) 100%);background:linear-gradient(to bottom,color-mix(in srgb, var(--ink2) 50%, transparent) 0%,color-mix(in srgb, var(--ink2) 22%, transparent) 20%,color-mix(in srgb, var(--ink2) 22%, transparent) 68%,color-mix(in srgb, var(--ink2) 78%, transparent) 100%)}   /* darker at the top and bottom edges, where the small text sits */
+.dots{position:relative;display:flex;gap:1.3cqw;margin-bottom:3.6cqw}
+.dots i{flex:1;height:.8cqw;border-radius:.4cqw;background:rgba(255,255,255,.22)}
+.dots i.on{background:var(--accent)}
+.hd{position:relative;display:flex;align-items:center;gap:3cqw;height:6cqw}
+.hd img{display:block;height:auto}
+.hd .brand{width:29cqw}.hd .product{width:21cqw}.hd .sep{width:1px;height:4.6cqw;background:var(--mid)}
+.body{position:relative;margin:auto 0;padding:5cqw 0 3cqw;display:flex;flex-direction:column;gap:3.4cqw;min-height:0}
+.eb{font-family:var(--font-label);font-size:2.8cqw;letter-spacing:.4cqw;text-transform:uppercase;color:var(--mid);margin:0}
+.big{font-weight:300;color:var(--accent);line-height:.95;letter-spacing:-.5cqw;margin:0;font-size:30cqw}
+.big.xl{font-size:36cqw}.big.l{font-size:26cqw}.big.m{font-size:20cqw}.big.s{font-size:11cqw;letter-spacing:-.25cqw}.big.xs{font-size:8.7cqw;letter-spacing:0}
+.big.wh{color:var(--white)}
+.ttl{font-weight:400;font-size:8.7cqw;line-height:1.12;margin:0}
+.p{font-size:5cqw;line-height:1.3;margin:0}.p.s{font-size:4.4cqw}
+.n{font-weight:300}.g{color:var(--accent)}.w{color:var(--white)}
+.sm{font-family:var(--font-label);font-size:3.3cqw;line-height:1.45;color:var(--mid);margin:0}
+.rule{height:1px;background:rgba(255,255,255,.18)}
+.pan{position:relative;background:rgba(43,43,43,.86);background:color-mix(in srgb, var(--ink) 86%, transparent);border-radius:5.6cqw;padding:5cqw 5cqw 4.6cqw;display:flex;flex-direction:column;gap:3cqw}
+.bt{position:relative;margin-top:auto;padding-top:3cqw;display:flex;flex-wrap:wrap;gap:2.2cqw;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:2cqw;height:11cqw;padding:0 4.6cqw;border-radius:999px;border:0;font-family:var(--font-label);font-size:3.6cqw;font-weight:500;cursor:pointer;text-decoration:none}
+.btn.share{background:var(--accent);color:var(--ink)}
+.btn.gh{background:transparent;color:var(--white);border:1px solid var(--mid);font-weight:400}
+.btn svg{width:4cqw;height:4cqw}
+.bar{height:2.6cqw;border-radius:1.3cqw;background:rgba(255,255,255,.14)}
+.bar b{display:block;height:100%;border-radius:1.3cqw;background:var(--accent)}
+.bar b.mid{background:var(--mid)}
+.bar.tall{height:5.4cqw;border-radius:1.2cqw}.bar.tall b{border-radius:1.2cqw}
+.seg{height:3.6cqw;border-radius:1.8cqw;overflow:hidden;display:flex;gap:.8cqw}
+.seg i{display:block;height:100%}
+.strip{display:flex;gap:1.5cqw;align-items:flex-end;height:22cqw}
+.strip i{flex:1;display:block;background:rgba(255,255,255,.22);border-radius:.8cqw}
+.strip i.on{background:var(--accent)}
+.mon{display:flex;gap:1.5cqw}.mon span{flex:1;text-align:center}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.6cqw}
+.dotrow{display:flex;gap:2cqw}
+.dotrow i{display:block;width:5.6cqw;height:5.6cqw;border-radius:50%;background:rgba(255,255,255,.16)}
+.dotrow i.on{background:var(--accent)}.dotrow i.mid{background:var(--mid)}
+.agents{display:flex;flex-direction:column;gap:4cqw}
+.agent{display:flex;flex-direction:column;gap:1.8cqw}
+.agent .row{display:flex;justify-content:space-between;align-items:baseline}
+.cap{position:relative;font-family:var(--font-label);font-size:3.3cqw;color:var(--mid)}
+.toast{position:fixed;left:50%;bottom:4vh;transform:translateX(-50%);background:var(--white);color:var(--ink);font-family:var(--font-label);font-size:14px;padding:10px 16px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion: reduce){.stage{scroll-behavior:auto}}
+/* the hero: only ever a share image (square and Open Graph), never a card of the story */
+.hero{display:none}
+.hero .h-left,.hero .h-right{position:relative;display:flex;flex-direction:column;gap:2.6cqw}
+.hero .h-right{margin-top:auto}
+.hero .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3cqw}
+/* capture mode: the renderer screenshots one card at a time at 1080 wide */
+body.capture .dots,body.capture .btn{display:none}
+body.capture .bt{padding-top:0}
+body.capture.square .hero,body.capture.og .hero{display:flex}
+body.capture.square .card:not(.hero),body.capture.og .card:not(.hero){display:none}
+body.capture.og .hero{flex-direction:row;align-items:center;gap:5cqw;padding:4cqw 5.5cqw}
+body.capture.og .hero .hd{flex:0 0 auto;height:4.2cqw;gap:2cqw}
+body.capture.og .hero .hd .brand{width:20cqw}body.capture.og .hero .hd .product{width:14.5cqw}body.capture.og .hero .hd .sep{height:3.2cqw}
+body.capture.og .hero .h-left{flex:1 1 0;min-width:0;gap:1.6cqw}
+body.capture.og .hero .h-right{flex:0 0 auto;margin-top:0;align-items:flex-end;text-align:right;gap:1cqw}
+body.capture.og .hero .eb{font-size:1.9cqw;letter-spacing:.28cqw}
+body.capture.og .hero .ttl{font-size:4.2cqw;line-height:1.1}
+body.capture.og .hero .h-right .big{font-size:15cqw}
+body.capture.og .hero .stats{display:none}
+body.capture.og .hero .p{font-size:3cqw}
+body.capture.og .hero .sm{font-size:2.2cqw}
+body.capture.square .hero{padding:7cqw}
+body.capture.square .hero .h-left{margin-top:5cqw}
+body.capture.square .hero .ttl{font-size:7.4cqw}
+body.capture.square .hero .stats .big{font-size:9.5cqw}
+body.capture.square .hero .h-right .big{font-size:30cqw}
+body.capture .stage{display:block;width:1080px;height:auto;overflow:visible;scroll-snap-type:none}
+body.capture .card{width:1080px;height:1920px;aspect-ratio:auto}
+body.capture .toast{display:none}
+body.capture.square .card{height:1080px}
+body.capture.og .card{height:630px;width:1200px}
+
+/* ---- motion (share.js adds html.anim; never with ?capture or reduced motion) ---- */
+html.anim .card .body>*,html.anim .card .pan>*,html.anim .card .bt{opacity:0;transform:translateY(3cqw);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+html.anim .card.in .body>*,html.anim .card.in .pan>*,html.anim .card.in .bt{opacity:1;transform:none}
+html.anim .card.in .body>:nth-child(2),html.anim .card.in .pan>:nth-child(2){transition-delay:.12s}
+html.anim .card.in .body>:nth-child(3),html.anim .card.in .pan>:nth-child(3){transition-delay:.24s}
+html.anim .card.in .body>:nth-child(4),html.anim .card.in .pan>:nth-child(4){transition-delay:.36s}
+html.anim .card.in .body>:nth-child(5),html.anim .card.in .pan>:nth-child(5){transition-delay:.48s}
+html.anim .card.in .body>:nth-child(6),html.anim .card.in .pan>:nth-child(6){transition-delay:.6s}
+html.anim .card.in .body>:nth-child(n+7),html.anim .card.in .pan>:nth-child(n+7){transition-delay:.72s}
+html.anim .card.in .bt{transition-delay:.9s}
+/* the category bar wipes in; month bars grow, one after another; bars fill; dots pop */
+html.anim .card .seg{clip-path:inset(0 100% 0 0);transition:clip-path 1.1s cubic-bezier(.3,.6,.2,1) .35s}
+html.anim .card.in .seg{clip-path:inset(0 0 0 0)}
+html.anim .card .strip i{transform:scaleY(0);transform-origin:bottom;transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+html.anim .card.in .strip i{transform:none}
+html.anim .card.in .strip i:nth-child(1){transition-delay:.5s}html.anim .card.in .strip i:nth-child(2){transition-delay:.56s}html.anim .card.in .strip i:nth-child(3){transition-delay:.62s}html.anim .card.in .strip i:nth-child(4){transition-delay:.68s}html.anim .card.in .strip i:nth-child(5){transition-delay:.74s}html.anim .card.in .strip i:nth-child(6){transition-delay:.8s}html.anim .card.in .strip i:nth-child(7){transition-delay:.86s}html.anim .card.in .strip i:nth-child(8){transition-delay:.92s}html.anim .card.in .strip i:nth-child(9){transition-delay:.98s}html.anim .card.in .strip i:nth-child(10){transition-delay:1.04s}html.anim .card.in .strip i:nth-child(11){transition-delay:1.1s}html.anim .card.in .strip i:nth-child(12){transition-delay:1.16s}
+html.anim .card .bar b{transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.3,.6,.2,1) .45s}
+html.anim .card.in .bar b{transform:none}
+html.anim .card.in .g2>:nth-child(2) b{transition-delay:.75s}
+html.anim .card .dotrow i{transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+html.anim .card.in .dotrow i{transform:none}
+html.anim .card.in .dotrow i:nth-child(1){transition-delay:.5s}html.anim .card.in .dotrow i:nth-child(2){transition-delay:.56s}html.anim .card.in .dotrow i:nth-child(3){transition-delay:.62s}html.anim .card.in .dotrow i:nth-child(4){transition-delay:.68s}html.anim .card.in .dotrow i:nth-child(5){transition-delay:.74s}html.anim .card.in .dotrow i:nth-child(6){transition-delay:.8s}html.anim .card.in .dotrow i:nth-child(7){transition-delay:.86s}html.anim .card.in .dotrow i:nth-child(8){transition-delay:.92s}html.anim .card.in .dotrow i:nth-child(9){transition-delay:.98s}html.anim .card.in .dotrow i:nth-child(10){transition-delay:1.04s}
+html.anim .card .pic{transform:scale(1.08);transition:transform 7s ease-out}
+html.anim .card.in .pic{transform:none}
+
+/* ---- sound: the mute toggle, top right of the card, once the music has started ---- */
+.sound{--sw:min(100vw, calc(100svh * 9 / 16));position:fixed;z-index:5;top:calc(var(--sw) * .095);right:calc((100vw - var(--sw)) / 2 + var(--sw) * .06);width:calc(var(--sw) * .1);height:calc(var(--sw) * .1);display:none;align-items:center;justify-content:center;border:0;border-radius:50%;background:rgba(0,0,0,.35);color:var(--white);cursor:pointer;padding:0}
+.sound svg{width:55%;height:55%}.sound .off{display:none}
+html.playing .sound{display:flex}
+.sound[aria-pressed="true"] .on{display:none}.sound[aria-pressed="true"] .off{display:block}
+body.capture .sound{display:none!important}
+
+/* a card fills the phone's screen (taller than 9:16 on most phones: content is sized by width
+   and centred, so the extra height is space, never a peek of the next card). Share images keep
+   their exact size from the capture rules above. */
